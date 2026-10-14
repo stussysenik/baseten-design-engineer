@@ -1,0 +1,422 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   BASETEN WEB SYSTEM — token layer
+   Values extracted verbatim from the production CSS bundles on baseten.co.
+   See DESIGN-SYSTEM.md for provenance of every value.
+   ========================================================================= */
+
+/* Typeface substitutes.
+   Neue Alte Grotesk and Chivo Mono are commercially licensed and cannot be
+   redistributed, so the portfolio ships open metric-adjacent stand-ins:
+     Neue Alte Grotesk -> Archivo  (Omnibus-Type grotesk, tight apertures)
+     Chivo Mono         -> Chivo     (same foundry family, so the mono rhythm
+                                    of labels/eyebrows survives intact)
+   Swap the two families in layout.tsx and every metric on the site holds. */
+
+@font-face {
+  font-family: 'ArchivoSub';
+  src: url('/fonts/Archivo-400_700-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122;
+}
+@font-face {
+  font-family: 'ArchivoSub';
+  src: url('/fonts/Archivo-400_700-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'ChivoSub';
+  src: url('/fonts/Chivo-400-latin.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122;
+}
+@font-face {
+  font-family: 'ChivoSub';
+  src: url('/fonts/Chivo-400-latin-ext.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+A720-A7FF;
+}
+
+@theme {
+  --font-neue: 'ArchivoSub', 'NeueAlteGrotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'ChivoSub', 'chivoMono', ui-monospace, SFMono-Regular, monospace;
+
+  /* b-bgreen — the only saturated colour on the site */
+  --color-b-bgreen-100: #f4fef9;
+  --color-b-bgreen-200: #d1fae2;
+  --color-b-bgreen-300: #75f1a8;
+  --color-b-bgreen-500: #19e76e;
+  --color-b-bgreen-700: #0f8b42;
+  --color-b-bgreen-800: #0a5c2c;
+
+  /* b-dgreen */
+  --color-b-dgreen-500: #00b86b;
+
+  /* b-pink — used in 32x16 blocks only */
+  --color-b-pink-100: #fff6ff;
+  --color-b-pink-500: #ffa9fd;
+  --color-b-pink-600: #cc87ca;
+
+  /* b-fills — surfaces and ink */
+  --color-b-fills-100: #ffffff;
+  --color-b-fills-200: #f5f8f4;
+  --color-b-fills-700: #0e0e0e;
+  --color-b-fills-800: #000000;
+
+  /* b-grey — pure neutral */
+  --color-b-grey-100: #e6e6e6;
+  --color-b-grey-200: #cccccc;
+  --color-b-grey-300: #b3b3b3;
+  --color-b-grey-500: #666666;
+  --color-b-grey-600: #4d4d4d;
+  --color-b-grey-700: #333333;
+
+  /* b-neutral — the sage ramp, the brand's quiet signature */
+  --color-b-neutral-100: #f0f5ee;
+  --color-b-neutral-200: #e1eadd;
+  --color-b-neutral-300: #cddcc7;
+  --color-b-neutral-400: #b9c6b3;
+  --color-b-neutral-500: #a4b09f;
+  --color-b-neutral-600: #909a8b;
+  --color-b-neutral-700: #676e64;
+  --color-b-neutral-800: #525850;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-baseten: cubic-bezier(0.5, 0.2, 0.4, 1);
+  --ease-reveal: cubic-bezier(0, 0.6, 0.5, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ============================================================================
+   TYPE SCALE
+   Mobile value is the base; >=768px overrides inline. Display line-heights are
+   deliberately tighter than the font size (88px type on 80px leading) — that
+   compression is the personality of the headlines.
+   ========================================================================= */
+
+@utility text-r-h0 {
+  font-size: 3.75rem;
+  line-height: 4rem;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 5.5rem;
+    line-height: 5rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility text-r-h1 {
+  font-size: 2.75rem;
+  line-height: 3rem;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 4rem;
+    line-height: 4.375rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+@utility text-r-h2 {
+  font-size: 2.125rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 3rem;
+    line-height: 3.75rem;
+    letter-spacing: -0.03em;
+  }
+}
+
+@utility text-r-h3 {
+  font-size: 1.375rem;
+  line-height: 1.625rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 2rem;
+    line-height: 2.75rem;
+    letter-spacing: -0.04em;
+  }
+}
+
+@utility text-r-h4 {
+  font-size: 1.25rem;
+  line-height: 1.375rem;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility text-r-h5 {
+  font-size: 1rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+}
+
+@utility text-r-hero-subheading {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 1.75rem;
+    line-height: 2rem;
+  }
+}
+
+@utility text-r-pl {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 1.375rem;
+    line-height: 1.875rem;
+  }
+}
+
+@utility text-r-pm {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}
+
+@utility text-r-detail {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+}
+
+@utility text-r-label-l {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+@utility text-r-label-m {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  @media (min-width: 768px) {
+    font-size: 0.875rem;
+    line-height: 1.125rem;
+  }
+}
+
+@utility text-r-ps {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+/* -reg weight variants used by long-form copy */
+@utility text-r-h1-reg {
+  font-weight: 400;
+}
+@utility text-r-h2-reg {
+  font-weight: 400;
+}
+@utility text-r-h3-reg {
+  font-weight: 400;
+}
+@utility text-r-h4-reg {
+  font-weight: 400;
+}
+@utility text-r-h5-reg {
+  font-weight: 400;
+}
+@utility text-r-pm-reg {
+  font-weight: 400;
+}
+@utility text-r-detail-reg {
+  font-weight: 400;
+}
+
+/* ============================================================================
+   LAYOUT — 12 column grid, 24px gutters, 1296px max width
+   ========================================================================= */
+
+@utility grid-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* ============================================================================
+   MOTION
+   ========================================================================= */
+
+@keyframes highlight-grow {
+  0% {
+    background-size: 0 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes line-reveal-h {
+  0% {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes line-reveal-v {
+  0% {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================= */
+
+@layer base {
+  * {
+    border-color: var(--color-b-grey-100);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-b-fills-100);
+    color: var(--color-b-fills-800);
+    font-family: var(--font-neue);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-b-bgreen-500);
+    color: var(--color-b-fills-800);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-b-bgreen-500);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  p,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .font-mono-caps {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
